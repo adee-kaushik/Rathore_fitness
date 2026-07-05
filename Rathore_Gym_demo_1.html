@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rathore Fitness Zone — Strength Has A Lineage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#6B1420;
+    --maroon-deep:#4A0D16;
+    --gold:#C9A24B;
+    --gold-bright:#E4C878;
+    --charcoal:#1A1512;
+    --ivory:#F2EAD8;
+    --stone:#8B7355;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--charcoal);
+    font-family:'Work Sans',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.crest-text{font-family:'Cinzel',serif;}
+  .eyebrow{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.25em;font-size:.75rem;color:var(--gold);}
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(26,21,18,.92);backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(201,162,75,.25);
+  }
+  .nav-inner{max-width:1180px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--ivory);}
+  .brand-mark{width:38px;height:38px;border:2px solid var(--gold);border-radius:50% 50% 50% 4px ;display:flex;align-items:center;justify-content:center;transform:rotate(45deg);}
+  .brand-mark span{transform:rotate(-45deg);font-family:'Cinzel',serif;font-weight:700;color:var(--gold);font-size:.85rem;}
+  .brand-name{font-family:'Cinzel',serif;font-weight:700;font-size:1.05rem;letter-spacing:.05em;}
+  .brand-name small{display:block;font-family:'Oswald',sans-serif;font-size:.62rem;letter-spacing:.2em;color:var(--gold);font-weight:400;margin-top:2px;}
+  .nav-links{display:flex;gap:36px;font-family:'Oswald',sans-serif;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ivory);}
+  .nav-links a{opacity:.8;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;color:var(--gold);}
+  .nav-cta{background:var(--gold);color:var(--charcoal);padding:10px 22px;font-family:'Oswald',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border-radius:2px;}
+  @media(max-width:860px){.nav-links{display:none;}}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;position:relative;display:flex;align-items:center;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(201,162,75,.12), transparent 55%),
+      linear-gradient(180deg, var(--charcoal) 0%, var(--maroon-deep) 100%);
+    padding-top:90px;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background-image:repeating-linear-gradient(115deg, rgba(201,162,75,.035) 0px, rgba(201,162,75,.035) 1px, transparent 1px, transparent 60px);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative;z-index:2;}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .hero-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
+  .hero-eyebrow .line{width:40px;height:1px;background:var(--gold);}
+  .hero h1{
+    color:var(--ivory);font-size:clamp(2.6rem,5.5vw,4.4rem);line-height:1.05;font-weight:700;
+    margin-bottom:22px;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold-bright);}
+  .hero p.sub{color:rgba(242,234,216,.75);font-size:1.05rem;line-height:1.7;max-width:480px;margin-bottom:36px;font-weight:300;}
+  .hero-actions{display:flex;gap:18px;flex-wrap:wrap;}
+  .btn-primary{background:var(--gold);color:var(--charcoal);padding:16px 34px;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;border-radius:2px;transition:transform .2s;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border:1px solid rgba(242,234,216,.35);color:var(--ivory);padding:16px 34px;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;border-radius:2px;}
+
+  /* crest visual */
+  .crest-wrap{display:flex;justify-content:center;align-items:center;position:relative;}
+  .crest{
+    width:320px;height:320px;position:relative;
+    border:1px solid rgba(201,162,75,.4);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .crest::before{
+    content:'';position:absolute;inset:18px;border:1px solid rgba(201,162,75,.25);border-radius:50%;
+  }
+  .crest-inner{
+    width:210px;height:210px;border-radius:50% 50% 50% 8%;
+    background:linear-gradient(155deg, var(--maroon), var(--maroon-deep));
+    border:2px solid var(--gold);
+    transform:rotate(45deg);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 60px rgba(201,162,75,.15);
+  }
+  .crest-inner span{transform:rotate(-45deg);text-align:center;color:var(--gold-bright);}
+  .crest-inner .rfz{font-size:2.6rem;font-weight:800;letter-spacing:.05em;display:block;}
+  .crest-inner .est{font-family:'Oswald',sans-serif;font-size:.65rem;letter-spacing:.2em;color:var(--ivory);opacity:.7;margin-top:6px;display:block;}
+
+  /* STATS STRIP */
+  .stats{background:var(--gold);padding:34px 0;}
+  .stats .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  .stat{text-align:center;flex:1;min-width:140px;}
+  .stat b{font-family:'Cinzel',serif;font-size:2rem;color:var(--charcoal);display:block;}
+  .stat span{font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--maroon-deep);}
+
+  /* SECTION HEADERS */
+  .section{padding:110px 0;}
+  .section-head{max-width:640px;margin:0 auto 60px;text-align:center;}
+  .section-head h2{font-size:clamp(2rem,3.5vw,2.8rem);margin:14px 0 16px;}
+  .section-head p{color:var(--stone);font-size:1rem;line-height:1.7;}
+  .section-head.left{margin-left:0;text-align:left;}
+
+  /* WHY US */
+  .why{background:var(--charcoal);color:var(--ivory);}
+  .why .section-head p{color:rgba(242,234,216,.65);}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,162,75,.2);border:1px solid rgba(201,162,75,.2);}
+  @media(max-width:800px){.why-grid{grid-template-columns:1fr;}}
+  .why-card{background:var(--charcoal);padding:44px 36px;}
+  .why-card .num{font-family:'Oswald',sans-serif;color:var(--gold);font-size:.75rem;letter-spacing:.2em;margin-bottom:18px;}
+  .why-card h3{font-size:1.3rem;margin-bottom:12px;color:var(--gold-bright);}
+  .why-card p{color:rgba(242,234,216,.6);font-size:.92rem;line-height:1.7;font-weight:300;}
+
+  /* PROGRAMS */
+  .programs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  @media(max-width:900px){.programs-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.programs-grid{grid-template-columns:1fr;}}
+  .program-card{
+    border:1px solid rgba(139,115,85,.3);padding:36px 26px;border-radius:4px;
+    transition:border-color .2s, transform .2s;background:#fff;
+  }
+  .program-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+  .program-card .icon{width:48px;height:48px;border-radius:50%;background:var(--maroon);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--gold-bright);font-family:'Cinzel',serif;font-weight:700;}
+  .program-card h3{font-size:1.15rem;margin-bottom:10px;}
+  .program-card p{color:var(--stone);font-size:.88rem;line-height:1.6;}
+
+  /* PRICING */
+  .pricing{background:var(--ivory);}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  @media(max-width:860px){.price-grid{grid-template-columns:1fr;}}
+  .price-card{background:#fff;border:1px solid rgba(139,115,85,.25);border-radius:6px;padding:42px 32px;text-align:center;position:relative;}
+  .price-card.featured{border:2px solid var(--gold);transform:scale(1.04);box-shadow:0 20px 50px rgba(107,20,32,.12);}
+  .price-card .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--charcoal);font-family:'Oswald',sans-serif;font-size:.68rem;letter-spacing:.12em;padding:6px 16px;border-radius:20px;text-transform:uppercase;font-weight:600;}
+  .price-card h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:.9rem;color:var(--maroon);margin-bottom:18px;}
+  .price-card .amount{font-family:'Cinzel',serif;font-size:2.6rem;font-weight:700;margin-bottom:6px;}
+  .price-card .amount sup{font-size:1rem;vertical-align:top;}
+  .price-card .per{color:var(--stone);font-size:.85rem;margin-bottom:28px;display:block;}
+  .price-card ul{list-style:none;text-align:left;margin-bottom:32px;}
+  .price-card li{padding:9px 0;border-bottom:1px solid rgba(139,115,85,.15);font-size:.9rem;color:var(--charcoal);}
+  .price-card .btn-primary{width:100%;display:block;text-align:center;}
+  .price-card .btn-outline{width:100%;display:block;text-align:center;border:1px solid var(--maroon);color:var(--maroon);padding:15px 0;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;border-radius:2px;}
+
+  /* TESTIMONIAL */
+  .testimonial{background:var(--maroon-deep);color:var(--ivory);text-align:center;}
+  .testimonial blockquote{font-family:'Cinzel',serif;font-size:clamp(1.3rem,2.5vw,1.9rem);line-height:1.5;max-width:800px;margin:0 auto 28px;font-weight:500;}
+  .testimonial cite{font-family:'Oswald',sans-serif;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-style:normal;}
+
+  /* CONTACT */
+  .contact{background:var(--charcoal);color:var(--ivory);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  @media(max-width:800px){.contact-grid{grid-template-columns:1fr;}}
+  .contact h2{font-size:2.2rem;margin-bottom:20px;}
+  .contact p{color:rgba(242,234,216,.65);line-height:1.7;margin-bottom:28px;}
+  .contact-detail{display:flex;gap:14px;margin-bottom:18px;font-size:.95rem;}
+  .contact-detail b{color:var(--gold);font-family:'Oswald',sans-serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;min-width:90px;}
+  .map-box{border:1px solid rgba(201,162,75,.3);border-radius:6px;height:320px;background:linear-gradient(135deg, #2a201c, #1A1512);display:flex;align-items:center;justify-content:center;color:rgba(242,234,216,.4);font-family:'Oswald',sans-serif;letter-spacing:.1em;font-size:.85rem;text-align:center;padding:20px;}
+
+  footer{background:var(--charcoal);border-top:1px solid rgba(201,162,75,.15);padding:36px 0;text-align:center;color:rgba(242,234,216,.5);font-size:.82rem;}
+  footer b{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark"><span>R</span></div>
+      <div class="brand-name">RATHORE<small>FITNESS ZONE · GORAKHPUR</small></div>
+    </div>
+    <div class="nav-links">
+      <a href="#why">Why Us</a>
+      <a href="#programs">Programs</a>
+      <a href="#pricing">Membership</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#pricing" class="nav-cta">Join Now</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-eyebrow"><div class="line"></div><span class="eyebrow">Gorakhpur's Own Strength House</span></div>
+      <h1>Strength Has A <em>Lineage.</em><br>Build Yours Here.</h1>
+      <p class="sub">Rathore Fitness Zone brings serious training, real coaching, and a community that shows up — every single day. No shortcuts, no gimmicks. Just disciplined, results-driven fitness in the heart of Gorakhpur.</p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn-primary">Start Your Trial</a>
+        <a href="#programs" class="btn-ghost">Explore Programs</a>
+      </div>
+    </div>
+    <div class="crest-wrap">
+      <div class="crest">
+        <div class="crest-inner">
+          <span><span class="rfz">RFZ</span><span class="est">GORAKHPUR</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container">
+    <div class="stat"><b>500+</b><span>Active Members</span></div>
+    <div class="stat"><b>12</b><span>Expert Trainers</span></div>
+    <div class="stat"><b>7</b><span>Days A Week Open</span></div>
+    <div class="stat"><b>8+</b><span>Years In Gorakhpur</span></div>
+  </div>
+</div>
+
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The RFZ Difference</span>
+      <h2>Why Members Stay Loyal</h2>
+      <p>It's not just equipment — it's the standard we hold every session to.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="num">I</div>
+        <h3>Certified Coaching</h3>
+        <p>Every trainer at RFZ is certified and personally invested in your form, your progress, and your safety.</p>
+      </div>
+      <div class="why-card">
+        <div class="num">II</div>
+        <h3>Modern Equipment</h3>
+        <p>Full range of strength, cardio, and functional training gear, maintained and upgraded regularly.</p>
+      </div>
+      <div class="why-card">
+        <div class="num">III</div>
+        <h3>Real Community</h3>
+        <p>Train alongside people who push you further — RFZ is a floor full of accountability, not just machines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="programs">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--maroon);">Training Paths</span>
+      <h2>Programs Built For Your Goal</h2>
+      <p>Whether you're starting out or chasing a competition, there's a path designed for you.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="icon">S</div>
+        <h3>Strength Training</h3>
+        <p>Progressive overload programs built around free weights and compound lifts.</p>
+      </div>
+      <div class="program-card">
+        <div class="icon">C</div>
+        <h3>Cardio & Conditioning</h3>
+        <p>Build endurance and burn fat with structured circuit and HIIT sessions.</p>
+      </div>
+      <div class="program-card">
+        <div class="icon">T</div>
+        <h3>Personal Training</h3>
+        <p>One-on-one coaching, custom programming, and dedicated progress tracking.</p>
+      </div>
+      <div class="program-card">
+        <div class="icon">Y</div>
+        <h3>Yoga & Mobility</h3>
+        <p>Recovery-focused sessions to improve flexibility and prevent injury.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--maroon);">Membership</span>
+      <h2>Simple, Honest Pricing</h2>
+      <p>No hidden charges. Cancel or pause anytime with 24-hour notice.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>Monthly</h3>
+        <div class="amount">₹1,499</div>
+        <span class="per">per month</span>
+        <ul>
+          <li>Full gym floor access</li>
+          <li>Locker facility</li>
+          <li>1 free trainer consult</li>
+        </ul>
+        <a href="#contact" class="btn-outline">Choose Plan</a>
+      </div>
+      <div class="price-card featured">
+        <div class="tag">Most Popular</div>
+        <h3>Quarterly</h3>
+        <div class="amount">₹3,999</div>
+        <span class="per">for 3 months</span>
+        <ul>
+          <li>Full gym floor access</li>
+          <li>Locker facility</li>
+          <li>2 personal training sessions</li>
+          <li>Diet consultation</li>
+        </ul>
+        <a href="#contact" class="btn-primary">Choose Plan</a>
+      </div>
+      <div class="price-card">
+        <h3>Annual</h3>
+        <div class="amount">₹13,999</div>
+        <span class="per">per year</span>
+        <ul>
+          <li>Full gym floor access</li>
+          <li>Locker + towel service</li>
+          <li>Monthly PT session</li>
+          <li>Free guest passes</li>
+        </ul>
+        <a href="#contact" class="btn-outline">Choose Plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="container">
+    <blockquote>"RFZ feels different. The coaches actually correct your form, and the floor pushes you to keep coming back."</blockquote>
+    <cite>— A Member, Gorakhpur</cite>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <span class="eyebrow">Visit Us</span>
+      <h2>Come Train With Us</h2>
+      <p>Walk in for a free trial session — no commitment, just experience the floor for yourself.</p>
+      <div class="contact-detail"><b>Address</b><span>[Your Gym Address], Gorakhpur, Uttar Pradesh</span></div>
+      <div class="contact-detail"><b>Phone</b><span>+91 [Your Number]</span></div>
+      <div class="contact-detail"><b>Hours</b><span>Mon – Sun, 5:00 AM – 10:00 PM</span></div>
+      <div class="contact-detail"><b>Instagram</b><span>@rathorefitnesszone</span></div>
+    </div>
+    <div class="map-box">[ Google Map Embed Goes Here ]<br>Location pin for Rathore Fitness Zone, Gorakhpur</div>
+  </div>
+</section>
+
+<footer>
+  © 2026 <b>Rathore Fitness Zone</b>, Gorakhpur. All rights reserved.
+</footer>
+
+</body>
+</html>
